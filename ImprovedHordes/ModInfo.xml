@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<xml>
+  <Name value="ImprovedHordesv3"/>
+  <DisplayName value="ImprovedHordes - V3 Port" />
+  <Author value="TheFrozenFace" />
+  <Version value="3.5" />
+  <SkipWithAntiCheat value="true"/>
+</xml>
