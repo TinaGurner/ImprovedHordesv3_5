@@ -5,7 +5,7 @@
     <AssemblyName>ImprovedHordes</AssemblyName>
     <RootNamespace>ImprovedHordes</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <GameDir>../../../Dependencies</GameDir>
+    <GameDir>../Dependencies</GameDir>
     <Private>false</Private>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
