@@ -1,0 +1,205 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>ImprovedHordes</AssemblyName>
+    <RootNamespace>ImprovedHordes</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <GameDir>../../../Dependencies</GameDir>
+    <Private>false</Private>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$(DefineConstants);RELEASE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+  </PropertyGroup>
+
+<ItemGroup>
+  <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48"
+                    Version="1.0.3"
+                    PrivateAssets="All" />
+</ItemGroup>
+
+<ItemGroup>
+  <Reference Include="0Harmony">
+    <HintPath>$(GameDir)/Mods/0_TFP_Harmony/0Harmony.dll</HintPath>
+    <Private>False</Private>
+  </Reference>
+  <Reference Include="Assembly-CSharp">
+    <HintPath>$(GameDir)/7DaysToDieServer_Data/Managed/Assembly-CSharp.dll</HintPath>
+    <Private>False</Private>
+  </Reference>
+  <Reference Include="LogLibrary">
+    <HintPath>$(GameDir)/7DaysToDieServer_Data/Managed/LogLibrary.dll</HintPath>
+    <Private>False</Private>
+  </Reference>
+  <Reference Include="System" />
+  <Reference Include="System.Xml" />
+  <Reference Include="System.Xml.Linq" />
+  <Reference Include="UnityEngine">
+    <HintPath>$(GameDir)/7DaysToDieServer_Data/Managed/UnityEngine.dll</HintPath>
+    <Private>False</Private>
+  </Reference>
+  <Reference Include="UnityEngine.AnimationModule">
+    <HintPath>$(GameDir)/7DaysToDieServer_Data/Managed/UnityEngine.AnimationModule.dll</HintPath>
+    <Private>False</Private>
+  </Reference>
+  <Reference Include="UnityEngine.CoreModule">
+    <HintPath>$(GameDir)/7DaysToDieServer_Data/Managed/UnityEngine.CoreModule.dll</HintPath>
+    <Private>False</Private>
+  </Reference>
+</ItemGroup>
+
+<ItemGroup>
+    <Compile Include="Command\Debug\ImprovedHordesDebugServerSubcommand.cs" />
+    <Compile Include="Command\ImprovedHordesFlushSubcommand.cs" />
+    <Compile Include="Command\ImprovedHordesVerboseSubcommand.cs" />
+    <Compile Include="Core\Abstractions\Data\Data.cs" />
+    <Compile Include="Core\Abstractions\Data\DataLoader.cs" />
+    <Compile Include="Core\Abstractions\Data\DataParser.cs" />
+    <Compile Include="Core\Abstractions\Data\DataParserRegistry.cs" />
+    <Compile Include="Core\Abstractions\Data\DataSaver.cs" />
+    <Compile Include="Core\Abstractions\Data\Saveable.cs" />
+    <Compile Include="Core\Abstractions\Random\Random.cs" />
+    <Compile Include="Core\Abstractions\Random\RandomFactory.cs" />
+    <Compile Include="Core\Abstractions\Settings\Setting.cs" />
+    <Compile Include="Core\Abstractions\Settings\SettingLoader.cs" />
+    <Compile Include="Core\Abstractions\Settings\SettingTypeParser.cs" />
+    <Compile Include="Core\Abstractions\Settings\SettingUpdatedEvent.cs" />
+    <Compile Include="Core\Abstractions\World\Entity.cs" />
+    <Compile Include="Core\Abstractions\World\EntitySpawner.cs" />
+    <Compile Include="Core\Abstractions\Logging\Logger.cs" />
+    <Compile Include="Core\Abstractions\Logging\LoggerFactory.cs" />
+    <Compile Include="Core\Abstractions\World\Random\WorldRandom.cs" />
+    <Compile Include="Core\AI\AIState.cs" />
+    <Compile Include="Core\AI\AIStateCommandGenerator.cs" />
+    <Compile Include="Core\AI\Entity\EntityAICommand.cs" />
+    <Compile Include="Core\AI\GeneratedAICommand.cs" />
+    <Compile Include="Core\Command\CommandBase.cs" />
+    <Compile Include="Core\Threading\Request\AsyncMainThreadRequest.cs" />
+    <Compile Include="Core\Threading\Request\BlockingMainThreadRequest.cs" />
+    <Compile Include="Core\Threading\ThreadSubscription.cs" />
+    <Compile Include="Core\World\Horde\AI\Commands\SleepingAICommand.cs" />
+    <Compile Include="Core\World\Horde\Characteristics\WalkSpeedHordeCharacteristic.cs" />
+    <Compile Include="Core\World\Horde\Cluster\Data\HordeClusterData.cs" />
+    <Compile Include="Core\World\Horde\Cluster\HordeClusterDensity.cs" />
+    <Compile Include="Core\World\Horde\Cluster\HordeClusterSpawnState.cs" />
+    <Compile Include="Core\World\Horde\Data\WorldHordeData.cs" />
+    <Compile Include="Core\World\Horde\HordeBiomes.cs" />
+    <Compile Include="Core\World\Horde\HordeType.cs" />
+    <Compile Include="Core\World\Horde\Spawn\HordeSpawnData.cs" />
+    <Compile Include="Core\World\Horde\Spawn\Request\HordeDespawnRequest.cs" />
+    <Compile Include="Core\World\Horde\Spawn\Request\HordeEntityDespawnRequest.cs" />
+    <Compile Include="Core\World\Horde\Spawn\Request\HordeEntitySpawnRequest.cs" />
+    <Compile Include="Core\World\Horde\Spawn\Request\HordeUpdateRequest.cs" />
+    <Compile Include="Data\HordeDefinitionHorde.cs" />
+    <Compile Include="Core\World\Horde\Debug\HordeViewerDebugServer.cs" />
+    <Compile Include="Data\XML\HordesFromXml.cs" />
+    <Compile Include="Data\XML\XmlFileParser.cs" />
+    <Compile Include="Data\XML\HordeDefinition.cs" />
+    <Compile Include="Core\World\Horde\Characteristics\SensitivityHordeCharacteristic.cs" />
+    <Compile Include="Core\World\Horde\Characteristics\HordeCharacteristic.cs" />
+    <Compile Include="Core\World\Horde\Characteristics\HordeCharacteristics.cs" />
+    <Compile Include="Core\AI\AIAgentExecutor.cs" />
+    <Compile Include="Core\AI\AICommandGenerator.cs" />
+    <Compile Include="Core\World\Horde\AI\Commands\WanderAICommand.cs" />
+    <Compile Include="Core\World\Horde\AI\HordeAIAgentExecutor.cs" />
+    <Compile Include="Core\World\Horde\AI\HordeEntityAIAgentExecutor.cs" />
+    <Compile Include="Core\World\Horde\Populator\HordePopulator.cs" />
+    <Compile Include="Core\World\Horde\Spawn\Request\HordeClusterSpawnRequest.cs" />
+    <Compile Include="Core\World\Horde\WorldHorde.cs" />
+    <Compile Include="Core\World\Horde\Cluster\HordeCluster.cs" />
+    <Compile Include="Core\World\Horde\Cluster\HordeClusterEntity.cs" />
+    <Compile Include="Core\World\Horde\WorldHordeTracker.cs" />
+    <Compile Include="Core\World\Event\WorldEventReportEvent.cs" />
+    <Compile Include="Core\World\Event\WorldEventReporter.cs" />
+    <Compile Include="Data\HordeDefinitionEntityGenerator.cs" />
+    <Compile Include="Core\World\Horde\PlayerHordeGroup.cs" />
+    <Compile Include="Core\World\Horde\Spawn\HordeSpawn.cs" />
+    <Compile Include="Core\World\Horde\Spawn\HordeSpawnParams.cs" />
+    <Compile Include="Core\World\Horde\Spawn\LocationHordeSpawn.cs" />
+    <Compile Include="Core\World\Horde\Spawn\PlayerHordeSpawn.cs" />
+    <Compile Include="Core\World\Horde\Spawn\RandomHordeSpawn.cs" />
+    <Compile Include="Core\World\Event\WorldEvent.cs" />
+    <Compile Include="Core\World\Horde\Populator\WorldHordePopulator.cs" />
+    <Compile Include="Core\Threading\Request\MainThreadRequest.cs" />
+    <Compile Include="Core\Threading\Request\MainThreadRequestProcessor.cs" />
+    <Compile Include="Core\Threading\Threaded.cs" />
+    <Compile Include="Core\Threading\MainThreaded.cs" />
+    <Compile Include="Data\XML\XPathPatcher.cs" />
+    <Compile Include="Command\Debug\ImprovedHordesDebugSubcommand.cs" />
+    <Compile Include="Command\ImprovedHordesStatsSubcommand.cs" />
+    <Compile Include="Core\World\Horde\HordeEntityGenerator.cs" />
+    <Compile Include="Core\World\Horde\Spawn\WorldHordeSpawner.cs" />
+    <Compile Include="Command\ImprovedHordesCommand.cs" />
+    <Compile Include="Core\AI\AIAgent.cs" />
+    <Compile Include="Core\AI\AICommand.cs" />
+    <Compile Include="Core\World\Horde\AI\HordeAIExecutor.cs" />
+    <Compile Include="Core\World\Horde\AI\Commands\GoToTargetAICommand.cs" />
+    <Compile Include="Core\World\Horde\Horde.cs" />
+    <Compile Include="Core\ImprovedHordesCore.cs" />
+    <Compile Include="Event\ImprovedHordesCoreInitializedEvent.cs" />
+    <Compile Include="IHVersionManager.cs" />
+    <Compile Include="Implementations\Data\ImprovedHordesDataLoader.cs" />
+    <Compile Include="Implementations\Data\ImprovedHordesDataParserRegistry.cs" />
+    <Compile Include="Implementations\Data\ImprovedHordesDataSaver.cs" />
+    <Compile Include="Implementations\Data\Parsers\BiomeDefinitionDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\DictionaryTypeParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\FloatDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\Horde\HordeClusterDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\Horde\HordeSpawnDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\Horde\HordeSpawnParamsParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\ListDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\ParameterizedConstructorRuntimeDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\POI\POIZoneDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\TypeDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\UIntDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\ULongDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\UShortDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\Vector2iDataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\Vector3DataParser.cs" />
+    <Compile Include="Implementations\Data\Parsers\Horde\WorldHordeDataParser.cs" />
+    <Compile Include="Implementations\Logging\ImprovedHordesLogger.cs" />
+    <Compile Include="Implementations\Settings\ImprovedHordesSettingLoader.cs" />
+    <Compile Include="Implementations\Settings\Parsers\ImprovedHordesSettingTypeParserBool.cs" />
+    <Compile Include="Implementations\Settings\Parsers\ImprovedHordesSettingTypeParserFloat.cs" />
+    <Compile Include="Implementations\Settings\Parsers\ImprovedHordesSettingTypeParserInt.cs" />
+    <Compile Include="Implementations\Settings\Parsers\ImprovedHordesSettingTypeParserULong.cs" />
+    <Compile Include="Implementations\World\ImprovedHordesEntity.cs" />
+    <Compile Include="Implementations\World\ImprovedHordesEntitySpawner.cs" />
+    <Compile Include="Implementations\Logging\ImprovedHordesLoggerFactory.cs" />
+    <Compile Include="Implementations\World\Random\ImprovedHordesWorldRandom.cs" />
+    <Compile Include="Implementations\World\Random\ImprovedHordesWorldRandomFactory.cs" />
+    <Compile Include="ImprovedHordesMod.cs" />
+    <Compile Include="POI\GoToWorldZoneAICommandGenerator.cs" />
+    <Compile Include="POI\WorldPOIScanner.cs" />
+    <Compile Include="POI\WorldWildernessHordePopulator.cs" />
+    <Compile Include="POI\WorldZoneHordePopulator.cs" />
+    <Compile Include="Screamer\Commands\ScreamerEntityAICommand.cs" />
+    <Compile Include="POI\Commands\ZoneWanderAICommand.cs" />
+    <Compile Include="Screamer\ScreamerAIState.cs" />
+    <Compile Include="Screamer\ScreamerEntityAICommandGenerator.cs" />
+    <Compile Include="Screamer\ScreamerHorde.cs" />
+    <Compile Include="Screamer\WorldZoneScreamerAICommandGenerator.cs" />
+    <Compile Include="Screamer\WorldZoneScreamerHordePopulator.cs" />
+    <Compile Include="ThreadSafeAStarPathFinderThread.cs" />
+    <Compile Include="Wandering\Animal\Enemy\WorldWildernessWanderingAnimalEnemyAICommandGenerator.cs" />
+    <Compile Include="Wandering\Animal\Enemy\WorldWildernessWanderingAnimalEnemyHordePopulator.cs" />
+    <Compile Include="Wandering\Animal\WanderingAnimalAIState.cs" />
+    <Compile Include="Wandering\Animal\WorldWildernessWanderingAnimalAICommandGenerator.cs" />
+    <Compile Include="Wandering\Animal\WorldWildernessWanderingAnimalHordePopulator.cs" />
+    <Compile Include="Wandering\Enemy\WanderingEnemyAIState.cs" />
+    <Compile Include="Wandering\Animal\Enemy\WanderingAnimalEnemyHorde.cs" />
+    <Compile Include="Wandering\Animal\WanderingAnimalHorde.cs" />
+    <Compile Include="Wandering\Enemy\WanderingEnemyHorde.cs" />
+    <Compile Include="Wandering\Enemy\Wilderness\WorldWildernessWanderingEnemyAICommandGenerator.cs" />
+    <Compile Include="Wandering\Enemy\Wilderness\WorldWildernessWanderingEnemyHordePopulator.cs" />
+    <Compile Include="Wandering\Enemy\Zone\WorldZoneWanderingEnemyAICommandGenerator.cs" />
+    <Compile Include="Wandering\Enemy\Zone\WorldZoneWanderingEnemyHordePopulator.cs" />
+  </ItemGroup>
+
+</Project>
