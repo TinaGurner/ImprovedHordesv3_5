@@ -6,4 +6,6 @@
   <Author value="TheFrozenFace" />
   <Version value="3.5" />
   <SkipWithAntiCheat value="true"/>
+  <Icon value="icon.png" />
+  <Banner value="banner.png" />
 </xml>
